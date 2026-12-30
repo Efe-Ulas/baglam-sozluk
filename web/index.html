@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F766E" />
+  <title>Bağlam Sözlük — Reklamsız İngilizce-Türkçe Sözlük & Çeviri</title>
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-theme="light" data-font="md">
+  <div class="app-shell">
+    <!-- Desktop Left Sidebar -->
+    <aside class="sidebar" aria-label="Ana Menü">
+      <div class="brand">
+        <img src="assets/icon.png" alt="Bağlam Sözlük" class="brand-icon" />
+        <div class="brand-text">
+          <h1>Bağlam Sözlük</h1>
+          <span class="adfree-pill">Reklamsız • Ücretsiz</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button class="nav-btn active" data-tab="dict">
+          <span class="nav-ico" aria-hidden="true">📖</span>
+          <span>Sözlük</span>
+        </button>
+        <button class="nav-btn" data-tab="translate">
+          <span class="nav-ico" aria-hidden="true">🌐</span>
+          <span>Cümle Çevirisi</span>
+        </button>
+        <button class="nav-btn" data-tab="explore">
+          <span class="nav-ico" aria-hidden="true">💡</span>
+          <span>Deyim & Atasözü</span>
+        </button>
+        <button class="nav-btn" data-tab="notebook">
+          <span class="nav-ico" aria-hidden="true">⭐</span>
+          <span>Kelime Defterim</span>
+          <span class="nav-badge" id="sideFavCount">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="control-row">
+          <span class="control-label">Yazı Boyutu</span>
+          <div class="font-controls">
+            <button class="icon-pill" id="fontDecSide" title="Yazıyı küçült">A-</button>
+            <button class="icon-pill" id="fontIncSide" title="Yazıyı büyüt">A+</button>
+          </div>
+        </div>
+        <div class="control-row">
+          <span class="control-label">Görünüm</span>
+          <button class="icon-pill theme-toggle-btn" id="themeToggleSide" title="Tema değiştir">🌙 Koyu</button>
+        </div>
+        <div class="sidebar-note">
+          33.000+ çevrimdışı sözlük kelimesi &amp; 443 deyim/atasözü • İnternetsiz çalışır.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrap">
+      <!-- Mobile Top Bar -->
+      <header class="mobile-header">
+        <div class="mobile-brand">
+          <img src="assets/icon.png" alt="" class="mobile-brand-icon" />
+          <div>
+            <div class="mobile-title">Bağlam Sözlük</div>
+            <div class="mobile-sub">Reklamsız Sözlük & Çeviri</div>
+          </div>
+        </div>
+        <div class="mobile-actions">
+          <button class="icon-pill" id="fontDecMob" aria-label="Yazıyı küçült">A-</button>
+          <button class="icon-pill" id="fontIncMob" aria-label="Yazıyı büyüt">A+</button>
+          <button class="icon-pill theme-toggle-btn" id="themeToggleMob" aria-label="Tema değiştir">🌙</button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- ================= TAB 1: SÖZLÜK ================= -->
+        <section id="tab-dict" class="tab-panel active">
+          <div class="search-card">
+            <div class="search-top-row">
+              <div class="dir-pills" role="group" aria-label="Çeviri yönü">
+                <button class="dir-pill active" data-dir="auto">Otomatik</button>
+                <button class="dir-pill" data-dir="en-tr">İng → Tr</button>
+                <button class="dir-pill" data-dir="tr-en">Tr → İng</button>
+              </div>
+              <span class="offline-indicator hidden" id="offlineBadge">Çevrimdışı Mod</span>
+            </div>
+            <div class="search-input-wrap">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input
+                type="search"
+                id="dictSearchInput"
+                class="search-input"
+                placeholder="Kelime, deyim, atasözü veya ifade arayın..."
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button class="clear-btn hidden" id="dictClearBtn" aria-label="Temizle">✕</button>
+              <button class="primary-btn search-go-btn" id="dictSearchBtn">Ara</button>
+            </div>
+            <div id="suggestionsBox" class="suggestions-box hidden"></div>
+          </div>
+
+          <!-- Loading Skeleton -->
+          <div id="dictLoading" class="loading-card hidden">
+            <div class="spinner"></div>
+            <span>Bağlamlar, deyimler ve örnek cümleler getiriliyor...</span>
+          </div>
+
+          <!-- Empty / Home Discovery State -->
+          <div id="dictHome">
+            <div class="section-label">Hızlı Deneyin</div>
+            <div class="quick-chips" id="quickChips"></div>
+
+            <div class="daily-grid" id="dailyCards"></div>
+
+            <div id="recentHistoryWrap" class="hidden">
+              <div class="section-header-row">
+                <div class="section-label">Son Aramalar</div>
+                <button class="text-btn" id="clearHistoryQuick">Temizle</button>
+              </div>
+              <div class="quick-chips" id="recentHistoryChips"></div>
+            </div>
+          </div>
+
+          <!-- Search Results Container -->
+          <div id="dictResults" class="hidden"></div>
+        </section>
+
+        <!-- ================= TAB 2: CÜMLE ÇEVİRİSİ ================= -->
+        <section id="tab-translate" class="tab-panel">
+          <div class="panel-heading">
+            <h2>Cümle & Paragraf Çevirisi</h2>
+            <p>Doğal çeviri, alternatif ifadeler, sesli dinleme ve cümle içindeki deyim tespiti.</p>
+          </div>
+
+          <div class="translator-card">
+            <div class="trans-lang-bar">
+              <select id="transSourceLang" class="lang-select" aria-label="Kaynak dil">
+                <option value="auto">Dili Otomatik Algıla</option>
+                <option value="en">İngilizce</option>
+                <option value="tr">Türkçe</option>
+              </select>
+              <button id="transSwapBtn" class="swap-btn" title="Dilleri değiştir">⇄</button>
+              <select id="transTargetLang" class="lang-select" aria-label="Hedef dil">
+                <option value="tr">Türkçe</option>
+                <option value="en">İngilizce</option>
+              </select>
+            </div>
+
+            <textarea
+              id="transInput"
+              class="trans-textarea"
+              rows="4"
+              placeholder="Çevirmek istediğiniz İngilizce veya Türkçe cümleyi buraya yazın veya yapıştırın..."
+            ></textarea>
+
+            <div class="trans-actions-bar">
+              <div class="trans-left-tools">
+                <button class="ghost-btn" id="transListenSrcBtn" title="Yazılanı dinle">🔊 Dinle</button>
+                <button class="ghost-btn" id="transSlowSrcBtn" title="Yavaş dinle">🐢 Yavaş</button>
+                <button class="ghost-btn stop-audio-btn" id="transStopSrcBtn" data-stop-speak title="Seslendirmeyi durdur">⏹ Durdur</button>
+                <button class="ghost-btn" id="transClearBtn">Temizle</button>
+              </div>
+              <div class="trans-right-tools">
+                <span class="char-count" id="transCharCount">0 karakter</span>
+                <button class="primary-btn" id="transGoBtn">Çevir</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="transLoading" class="loading-card hidden">
+            <div class="spinner"></div>
+            <span>Cümle çevriliyor...</span>
+          </div>
+
+          <div id="transOutputWrap" class="hidden"></div>
+        </section>
+
+        <!-- ================= TAB 3: DEYİM & ATASÖZÜ REHBERİ ================= -->
+        <section id="tab-explore" class="tab-panel">
+          <div class="panel-heading">
+            <h2>Deyim, Atasözü & Kalıp Rehberi</h2>
+            <p>İnternetsiz de çalışan seçkin İngilizce–Türkçe kütüphane. Sesli telaffuz ve örneklerle çalışın.</p>
+          </div>
+
+          <div class="explore-controls">
+            <div class="search-input-wrap compact">
+              <span class="search-icon" aria-hidden="true">🔎</span>
+              <input
+                type="search"
+                id="exploreSearchInput"
+                class="search-input"
+                placeholder="İngilizce veya Türkçe kelimeye göre filtrele (ör. göz, time, break)..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="filter-pills" id="exploreKindPills">
+              <button class="filter-pill active" data-kind="all">Tümü</button>
+              <button class="filter-pill" data-kind="idiom">Deyimler</button>
+              <button class="filter-pill" data-kind="proverb">Atasözleri</button>
+              <button class="filter-pill" data-kind="phrasal">Phrasal Verbs</button>
+              <button class="filter-pill" data-kind="expression">Günlük Kalıplar</button>
+            </div>
+
+            <div class="topic-chips" id="exploreTopicChips"></div>
+          </div>
+
+          <div class="explore-meta" id="exploreCountLabel"></div>
+          <div class="explore-grid" id="exploreList"></div>
+        </section>
+
+        <!-- ================= TAB 4: KELİME DEFTERİM ================= -->
+        <section id="tab-notebook" class="tab-panel">
+          <div class="panel-heading notebook-head">
+            <div>
+              <h2>Kelime Defterim</h2>
+              <p>Kaydettiğiniz kelimeler, deyimler ve çalışma kartları.</p>
+            </div>
+            <button class="primary-btn" id="startFlashcardBtn">🃏 Çalışma Kartları</button>
+          </div>
+
+          <div class="subtabs">
+            <button class="subtab-btn active" data-subtab="favs">⭐ Kayıtlılar (<span id="favTabCount">0</span>)</button>
+            <button class="subtab-btn" data-subtab="history">🕒 Arama Geçmişi</button>
+          </div>
+
+          <!-- Flashcard Practice Modal/Area -->
+          <div id="flashcardSection" class="flashcard-section hidden"></div>
+
+          <div id="notebookFavList" class="notebook-list"></div>
+          <div id="notebookHistoryList" class="notebook-list hidden"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Alt Menü">
+      <button class="bottom-nav-btn active" data-tab="dict">
+        <span class="bnav-ico">📖</span>
+        <span class="bnav-lbl">Sözlük</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="translate">
+        <span class="bnav-ico">🌐</span>
+        <span class="bnav-lbl">Çeviri</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="explore">
+        <span class="bnav-ico">💡</span>
+        <span class="bnav-lbl">Deyimler</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="notebook">
+        <span class="bnav-ico">⭐</span>
+        <span class="bnav-lbl">Defterim</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Quick Word Lookup Modal (when tapping words inside translations!) -->
+  <div id="quickModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <strong id="quickModalTitle">Kelime İnceleme</strong>
+        <button class="icon-pill" id="quickModalClose" aria-label="Kapat">✕</button>
+      </div>
+      <div id="quickModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (100% local, zero external CDN dependencies) -->
+  <script src="js/data_offline_dict.js"></script>
+  <script src="js/data_idioms.js"></script>
+  <script src="js/data_proverbs.js"></script>
+  <script src="js/data_phrasal.js"></script>
+  <script src="js/bridge.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

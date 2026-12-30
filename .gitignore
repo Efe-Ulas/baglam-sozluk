@@ -1,0 +1,18 @@
+# Build artifacts & compiled binaries (published via GitHub Releases)
+build/
+dist/
+
+# Android release keystore (never commit private signing keys)
+android/*.jks
+android/*.keystore
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.spec
+.venv/
+venv/
+
+# OS files
+.DS_Store
+Thumbs.db
